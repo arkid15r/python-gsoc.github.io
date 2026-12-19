@@ -1,0 +1,23 @@
+# Settings for the lychee link checker (https://lychee.cli.rs).
+# Used by `just linkcheck`, `just linkcheck-external` and the GitHub workflows.
+# max_concurrency, max_retries and timeout only matter when checking links to
+# other websites.
+
+# 403 and 429 mean "we do not talk to robots", not "this page is gone".
+accept = ["200..=299", "403", "429"]
+
+exclude = [
+    # Archived pages use "#close" to dismiss their "Archived" pop-up; it is not an anchor.
+    '#close$',
+]
+
+# Check that "page.html#section" really has a "section" to jump to.
+include_fragments = "anchor-only"
+
+# A link to a folder, such as /2019/, must have an index.html behind it.
+index_files = ["index.html"]
+
+max_concurrency = 16
+max_retries = 2
+no_progress = true
+timeout = 30

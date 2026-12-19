@@ -1,0 +1,3 @@
+# Words codespell would flag that are correct on this site, one per line.
+hawley  # John Hawley, an org admin
+meflin  # Meflin, in the contributors FAQ

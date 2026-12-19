@@ -1,0 +1,375 @@
+/* Styles for python-gsoc.org, loaded after Pure CSS (https://purecss.io). */
+
+body {
+    color: #666;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+label {
+    color: #489eba;
+}
+
+/* --- Layout: side menu and page -------------------------------------------- */
+
+/* The menu is 150px wide. On small screens it sits off-screen to the left and
+   slides in when the menu button adds the "active" class (see js/menu.js). */
+#layout,
+#menu,
+.menu-link {
+    transition: all 0.2s ease-out;
+}
+
+#layout {
+    position: relative;
+    left: 0;
+    padding-left: 0;
+}
+
+#layout.active #menu {
+    left: 150px;
+    width: 150px;
+}
+
+#layout.active .menu-link {
+    left: 150px;
+}
+
+#menu {
+    margin-left: -150px;
+    width: 150px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1000; /* keep the menu and its button above the page */
+    background: #191818;
+    overflow-y: auto;
+}
+
+#menu a {
+    color: #999;
+    border: none;
+    padding: 0.6em 0 0.6em 0.6em;
+}
+
+#menu .pure-menu,
+#menu .pure-menu ul {
+    border: none;
+    background: transparent;
+}
+
+#menu .pure-menu ul {
+    border-top: 1px solid #333;
+}
+
+#menu .pure-menu li a:hover,
+#menu .pure-menu li a:focus {
+    background: #333;
+}
+
+#menu .pure-menu-heading {
+    background: #16536e;
+    font-size: 110%;
+    color: #fff;
+    margin: 0;
+}
+
+/* Menu button (three bars), shown on small screens only. */
+.menu-link {
+    position: fixed;
+    display: block;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.7);
+    font-size: 10px; /* sets the size of the button */
+    z-index: 10;
+    width: 2em;
+    height: auto;
+    padding: 2.1em 1.6em;
+}
+
+.menu-link:hover,
+.menu-link:focus {
+    background: #000;
+}
+
+.menu-link span {
+    position: relative;
+    display: block;
+}
+
+.menu-link span,
+.menu-link span::before,
+.menu-link span::after {
+    background-color: #fff;
+    width: 100%;
+    height: 0.2em;
+}
+
+.menu-link span::before,
+.menu-link span::after {
+    position: absolute;
+    margin-top: -0.6em;
+    content: " ";
+}
+
+.menu-link span::after {
+    margin-top: 0.6em;
+}
+
+@media (min-width: 48em) {
+    #layout {
+        padding-left: 150px;
+        left: 0;
+    }
+
+    #menu {
+        left: 150px;
+    }
+
+    .menu-link {
+        left: 150px;
+        display: none;
+    }
+}
+
+@media (max-width: 48em) {
+    /* Only when the window is small; otherwise opening the menu and then
+       widening the window leaves extra padding on the left. */
+    #layout.active {
+        left: 150px;
+    }
+
+    .menu-link.active {
+        left: 150px;
+    }
+}
+
+/* --- Page content ---------------------------------------------------------- */
+
+/* A page is a stack of <section> bands. A band spans the full width; the
+   things directly inside it share one centred column. */
+main > section {
+    padding: 0 2em 50px;
+    line-height: 1.6em;
+}
+
+main > section > * {
+    box-sizing: border-box;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Dark band, used for every other section: <section class="ribbon"> */
+main > section.ribbon {
+    background: #16536e;
+    color: #ebebeb;
+    padding: 1em 3em calc(3em + 50px);
+}
+
+/* Splash at the top of the home page. */
+.header {
+    margin: 0;
+    color: #333;
+    text-align: center;
+    padding: 2.5em 2em 0;
+    border-bottom: 1px solid #eee;
+}
+
+.header h1 {
+    margin: 0.2em 0;
+    font-size: 3em;
+    font-weight: 300;
+}
+
+/* The heading that opens a section. */
+main > section > h2:first-child {
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 2em;
+    margin-bottom: 1em;
+}
+
+main h3 {
+    margin-top: 50px;
+    margin-bottom: 20px;
+    font-weight: 300;
+    color: #295e70;
+}
+
+main > section > h3 {
+    margin-top: 66px;
+}
+
+/* "#" after a heading, linking to it (see plugins/heading_anchors.py). It shows
+   when the heading is hovered or the link has keyboard focus, and always on
+   touch screens, which cannot hover. */
+.heading-anchor {
+    margin-left: 0.3em;
+    color: inherit !important;
+    font-weight: 300;
+    opacity: 0;
+    text-decoration: none;
+}
+
+h2:hover > .heading-anchor,
+h3:hover > .heading-anchor,
+h4:hover > .heading-anchor,
+.heading-anchor:focus {
+    opacity: 0.6;
+}
+
+@media (hover: none) {
+    .heading-anchor {
+        opacity: 0.4;
+    }
+}
+
+/* Font Awesome icon in front of a heading. */
+main h3 i {
+    margin-right: 7px;
+}
+
+.ribbon > h2,
+.ribbon h3,
+.ribbon h4 {
+    color: #fff;
+}
+
+.ribbon strong {
+    color: #edecf1;
+}
+
+.ribbon a:link {
+    color: #73ffff;
+}
+
+.ribbon a:visited {
+    color: wheat;
+}
+
+.ribbon a:hover {
+    color: hotpink;
+}
+
+.ribbon a:active {
+    color: red;
+}
+
+/* Side-by-side blocks that stack on small screens:
+   <div class="columns columns-3"> with one <div> per block. */
+.columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    column-gap: 2em;
+}
+
+.columns > * {
+    min-width: 0;
+}
+
+@media (min-width: 48em) {
+    .columns-2,
+    .columns-3,
+    .columns-1-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 64em) {
+    .columns-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .columns-1-2 {
+        grid-template-columns: 1fr 2fr;
+    }
+}
+
+/* Notice box: <div class="warning"> */
+.warning {
+    display: flow-root;
+    background: wheat;
+    color: #16536e;
+    padding-left: 2em;
+    padding-right: 2em;
+}
+
+.warning strong {
+    color: #000;
+}
+
+.warning a:link {
+    color: blue;
+}
+
+.warning a:visited {
+    color: purple;
+}
+
+/* --- Project Ideas: sub-org cards ------------------------------------------ */
+
+.logo img {
+    max-height: 150px;
+    max-width: 100%;
+}
+
+.sub-org-links {
+    display: grid;
+    grid-template-columns: 1fr;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.sub-org-links li {
+    margin: 1em 0;
+}
+
+@media (min-width: 48em) {
+    .sub-org-links {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .sub-org-links-wide {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Archived years -------------------------------------------------------- */
+
+/* Banner on pages frozen by `just archive`. */
+.archived {
+    background: #f0664a;
+    color: #fff;
+    padding: 1em 2em;
+    text-align: center;
+}
+
+.archived h2,
+.archived a:link,
+.archived a:visited {
+    color: #fff;
+}
+
+/* --- Footer ---------------------------------------------------------------- */
+
+.site-footer {
+    border-top: 1px solid #eee;
+    padding: 1em 2em 2em;
+    line-height: 1.6em;
+}
+
+.site-footer ul {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}

@@ -1,0 +1,17 @@
+extends: default
+
+ignore: |
+  .venv/
+  content/archive/
+  output/
+
+rules:
+  comments:
+    min-spaces-from-content: 1
+  # Data files do not need a leading "---".
+  document-start: disable
+  # Sub-org descriptions are prose; do not force them to wrap.
+  line-length: disable
+  # GitHub workflows use the key "on", which YAML 1.1 reads as a boolean.
+  truthy:
+    check-keys: false

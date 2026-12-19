@@ -1,0 +1,7 @@
+name: Minimal Org
+description: A sub-org entry with only the required fields.
+logo: python-logo-45px.png
+ideas_url: https://example.org/minimal/ideas
+contacts:
+  - label: Mailing list
+    url: https://example.org/minimal/list

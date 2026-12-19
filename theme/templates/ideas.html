@@ -1,0 +1,17 @@
+{% extends "page.html" %}
+{# Project Ideas page: the page text, then one card per file in data/sub_orgs/. #}
+{% block content %}
+  {{ super() }}
+  {% if SUB_ORGS %}
+    <section id="container" class="sub-orgs">
+      {% for sub_org in SUB_ORGS %}
+        {% include "partials/sub_org.html" %}
+      {% endfor %}
+    </section>
+  {% endif %}
+{% endblock %}
+{% block scripts %}
+  {% if SUB_ORGS %}
+    <script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/shuffle.js"></script>
+  {% endif %}
+{% endblock %}

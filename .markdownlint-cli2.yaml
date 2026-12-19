@@ -1,0 +1,39 @@
+# markdownlint settings (https://github.com/DavidAnson/markdownlint).
+# Read by the pre-commit hook (`just lint`) and by the markdownlint extension for
+# VS Code, so the editor shows the same problems as CI.
+
+config:
+  # Python-Markdown needs four spaces to nest a list.
+  MD007:
+    indent: 4
+
+  # Paragraphs are written one per line, however long. Wrapping them would not
+  # change the site and would make every edit touch several lines.
+  MD013: false
+
+  # The front matter "Title:" becomes the browser tab title, not a heading on
+  # the page, so it does not count as a top-level heading.
+  MD025:
+    front_matter_title: ""
+
+  # Headings may end in "!" ("Tips!") or "?", but not in "." "," ";" or ":".
+  MD026:
+    punctuation: ".,;:"
+
+  # Pages use a little HTML: <section> bands, column <div>s, the home page
+  # <header>, Font Awesome <i> icons, and <h3 id="..."> where a heading needs an
+  # anchor that other pages link to.
+  MD033:
+    allowed_elements:
+      - div
+      - h3
+      - header
+      - i
+      - section
+
+ignores:
+  - ".venv/**"
+  - "content/archive/**"
+  - "design/**"
+  - "node_modules/**"
+  - "output/**"

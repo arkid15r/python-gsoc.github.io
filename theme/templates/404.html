@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{# Shown by GitHub Pages for any address the site does not have, at that address.
+   <base> makes the relative links below work from any folder. #}
+{% block base %}
+  <base href="/">
+{% endblock %}
+{% block title %}{{ SITENAME }} – Page not found{% endblock %}
+{% block content %}
+  <section>
+    <h2>Page not found</h2>
+    <p>
+      There is no page at this address. Try the <a href="{{ SITEURL }}/index.html">home page</a>
+      or the menu.
+    </p>
+  </section>
+{% endblock %}

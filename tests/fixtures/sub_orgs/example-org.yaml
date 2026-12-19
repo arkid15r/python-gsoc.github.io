@@ -1,0 +1,15 @@
+name: Example Org
+description: >-
+  Example Org maintains a small Python library used only to test this site.
+  It has bindings for C++ <-> Python & R.
+  This text stands in for the paragraph a real sub-org writes about itself.
+logo: psf.png
+ideas_url: https://example.org/gsoc/ideas
+source_url: https://example.org/source
+contacts:
+  - label: Chat
+    url: https://example.org/chat
+  - label: Homepage
+    url: https://example.org/
+  - label: mentors@example.org
+    url: mailto:mentors@example.org

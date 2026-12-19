@@ -1,0 +1,63 @@
+name: External links
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  cancel-in-progress: false
+  group: external-links
+
+jobs:
+  check:
+    name: Check links to other websites
+    permissions:
+      contents: read # checks out the site
+      issues: write # opens or updates the broken-links issue
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          version: 0.14.0
+
+      - name: Install tools
+        run: uv sync --locked
+
+      # Exit code 2 means broken links, reported in the issue; anything else fails.
+      - name: Build the site and check links to other websites
+        id: lychee
+        run: |
+          mkdir -p lychee
+          status=0
+          uv run just linkcheck-external --format markdown --output lychee/out.md || status=$?
+          if [ "$status" -ne 0 ] && [ "$status" -ne 2 ]; then exit "$status"; fi
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Find the open broken-links issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        id: issue
+        if: steps.lychee.outputs.exit_code != 0
+        run: |
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --label broken-links \
+            --state open --limit 1 --json number --jq '.[0].number // empty')
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the broken-links issue
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6.1.0
+        with:
+          content-filepath: ./lychee/out.md
+          issue-number: ${{ steps.issue.outputs.number }}
+          labels: broken-links
+          title: Broken links to other websites
+    timeout-minutes: 15

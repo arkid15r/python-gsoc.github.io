@@ -1,0 +1,13 @@
+{# Side menu. Entries come from MENU in pelicanconf.py. #}
+<nav id="menu">
+  <div class="pure-menu">
+    <a class="pure-menu-heading" href="{{ SITEURL }}/index.html">{{ SITENAME }}</a>
+    <ul class="pure-menu-list">
+      {% for label, link in MENU %}
+        <li class="pure-menu-item">
+          <a href="{{ SITEURL }}/{{ link }}" class="pure-menu-link">{{ label }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>

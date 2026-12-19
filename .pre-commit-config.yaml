@@ -1,0 +1,105 @@
+# Code quality checks. Run them all with `uv run just lint`; after
+# `uv run just install` they also run before every commit. Each tool's version
+# is the `rev` of its repository; Dependabot updates them. Their settings are
+# in pyproject.toml and the tools' own config files.
+#
+# Hooks run in the order listed: each formatter runs before its linter.
+
+# Left untouched: archived years, which are frozen copies.
+exclude: ^content/archive/
+
+repos:
+  # Markdown, with the rules in .markdownlint-cli2.yaml. pre-commit installs
+  # Node.js for this hook by itself; nothing else needs to be installed.
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: d4df4cec471ce155946474590d7b95920f623ccb # frozen: v0.24.2
+    hooks:
+      - id: markdownlint-cli2
+
+  # General file hygiene.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args:
+          - --maxkb=300
+
+      - id: check-merge-conflict
+
+      - id: check-toml
+
+      - id: check-yaml
+
+      # GitHub Pages expects CNAME to hold the domain and nothing else.
+      - id: end-of-file-fixer
+        exclude: ^content/extra/CNAME$
+
+      - id: mixed-line-ending
+
+      - id: trailing-whitespace
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 38633d9dcfcefeec97cfd6ca7d3466f08dd696d4 # frozen: v0.17.7
+    hooks:
+      - id: ruff-check
+        args:
+          - --fix
+
+      - id: ruff-format
+        types_or:
+          - python
+
+  # Templates. sitemap.html is left out because it produces XML, not HTML.
+  - repo: https://github.com/djlint/djLint
+    rev: bc48d0c079c4355040aa3bd38b1a2de55114a973 # frozen: v1.54.8
+    hooks:
+      - id: djlint-reformat-jinja
+        args:
+          - --quiet
+        exclude: ^theme/templates/sitemap\.html$
+        files: ^theme/templates/
+        types_or:
+          - html
+
+      - id: djlint-jinja
+        exclude: ^theme/templates/sitemap\.html$
+        files: ^theme/templates/
+        types_or:
+          - html
+
+  - repo: https://github.com/lyz-code/yamlfix
+    rev: f857ca370af3db7e5e181373d45c06a148fac3f8 # frozen: 1.19.1
+    hooks:
+      - id: yamlfix
+
+  - repo: https://github.com/adrienverge/yamllint
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530 # frozen: v1.38.0
+    hooks:
+      - id: yamllint
+        args:
+          - --strict
+
+  # GitHub Actions. pre-commit installs Go for actionlint by itself.
+  - repo: https://github.com/rhysd/actionlint
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
+    hooks:
+      - id: actionlint
+
+  # zizmor also runs its online audits when GH_TOKEN is set.
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
+    hooks:
+      - id: zizmor
+
+  - repo: https://github.com/codespell-project/codespell
+    rev: 57b21406f092110c18776e39b0bda50d37c945c8 # frozen: v2.4.3
+    hooks:
+      - id: codespell
+        types_or:
+          - css
+          - html
+          - javascript
+          - markdown
+          - python
+          - toml
+          - yaml

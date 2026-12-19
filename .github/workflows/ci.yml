@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ci-${{ github.ref }}
+
+jobs:
+  check:
+    name: Lint, test, build and check links
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          version: 0.14.0
+
+      - name: Install tools
+        run: uv sync --locked
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          key: pre-commit-${{ runner.arch }}-${{ hashFiles('.pre-commit-config.yaml') }}
+          path: ~/.cache/pre-commit
+
+      # GH_TOKEN enables zizmor's online audits.
+      - name: Code quality checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run just lint
+
+      - name: Tests
+        run: uv run just test
+
+      - name: Build the site and check links inside it
+        run: uv run just linkcheck
+    timeout-minutes: 10

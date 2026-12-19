@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% for page in pages | sort(attribute="url") %}
+    <url>
+      <loc>{{ CANONICAL_URL }}/{{ "" if page.url == "index.html" else page.url }}</loc>
+      <priority>{{ "1.00" if page.url == "index.html" else "0.80" }}</priority>
+    </url>
+  {% endfor %}
+</urlset>

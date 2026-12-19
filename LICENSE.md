@@ -13,4 +13,3 @@ authors and may have other licenses.
 
 The full text of the license is available at
 <https://creativecommons.org/licenses/by/4.0/>.
-

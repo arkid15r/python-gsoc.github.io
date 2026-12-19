@@ -1,0 +1,13 @@
+# Build output and caches
+*.py[cod]
+.lycheecache
+.pytest_cache/
+.ruff_cache/
+/cache/
+/output/
+__pycache__/
+
+# Environments and editors
+.DS_Store
+.vscode/
+/.venv/

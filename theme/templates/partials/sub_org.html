@@ -1,0 +1,36 @@
+{# One sub-org card. Fields are validated by sub_orgs.py. #}
+<article class="sub-org shuffleMe" id="sub-org-{{ sub_org.slug }}">
+  <div class="pure-g">
+    <div class="pure-u-1 pure-u-md-1-2 logo">
+      <img src="{{ SITEURL }}/{{ SHARED_FILES_URL }}logos/{{ sub_org.logo }}"
+           alt="{{ sub_org.name }} logo">
+    </div>
+    <div class="pure-u-1 pure-u-md-1-2">
+      <h2>
+        {{ sub_org.name }}<a class="heading-anchor"
+                             href="#sub-org-{{ sub_org.slug }}"
+                             aria-label="Link to this section">#</a>
+      </h2>
+    </div>
+  </div>
+  <p>{{ sub_org.description }}</p>
+  <p>Contact Links</p>
+  <ul class="sub-org-links">
+    {% for contact in sub_org.contacts %}
+      <li>
+        <a href="{{ contact.url }}">{{ contact.label }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+  <ul class="sub-org-links sub-org-links-wide">
+    <li>
+      <a href="{{ sub_org.ideas_url }}">Ideas Page</a>
+    </li>
+    {% if sub_org.source_url %}
+      <li>
+        <a href="{{ sub_org.source_url }}">Source Code</a>
+      </li>
+    {% endif %}
+  </ul>
+  <hr>
+</article>

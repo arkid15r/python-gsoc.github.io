@@ -1,0 +1,14 @@
+name: Example Sub-org (sample)
+description: >-
+  This is a sample card that shows how a sub-org looks on this page; it is not a
+  real project. A real sub-org uses this paragraph to say what the project does,
+  who uses it, and what a contributor would work on over the summer. Two or
+  three sentences are enough: the Ideas Page link below carries the details.
+logo: psf.png
+ideas_url: https://example.org/
+source_url: https://example.org/
+contacts:
+  - label: Chat
+    url: https://example.org/
+  - label: Mailing List
+    url: mailto:mentors@example.org

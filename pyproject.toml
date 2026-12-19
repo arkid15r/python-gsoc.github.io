@@ -1,0 +1,68 @@
+[project]
+dependencies = [
+    "pelican[markdown]==4.12.0",
+    "pydantic==2.14.4",
+    "pyyaml==6.0.5",
+]
+description = "Python's Google Summer of Code site (python-gsoc.org)"
+name = "python-gsoc-site"
+readme = "README.md"
+requires-python = "==3.15.*"
+version = "2026.12.19"
+
+[dependency-groups]
+dev = [
+    "lychee-bin==0.24.2",
+    "pre-commit==4.7.0",
+    "pytest==9.2.0",
+    "rust-just==1.59.0",
+]
+
+[tool.codespell]
+ignore-words = ".codespell-ignore-words.txt"
+skip = "./.git,./.venv,./content/archive,./content/logos,./output,./uv.lock"
+
+[tool.djlint]
+exclude = ".venv,content,output"
+# H006: <img> needs width/height. Logos come in arbitrary sizes.
+# H030: <meta name="description">. It is set in partials/head.html, which
+#       djlint cannot see from base.html.
+ignore = "H006,H030"
+indent = 2
+max_line_length = 120
+profile = "jinja"
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+pythonpath = [".", "plugins"]
+testpaths = ["tests"]
+
+[tool.ruff]
+extend-exclude = ["content", "output"]
+line-length = 100
+target-version = "py315"
+
+[tool.ruff.lint]
+select = [
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "PTH", # prefer pathlib
+    "RUF", # ruff-specific
+    "SIM", # flake8-simplify
+    "UP",  # pyupgrade
+    "W",   # pycodestyle warnings
+]
+
+[tool.uv]
+package = false
+
+[tool.yamlfix]
+comments_min_spaces_from_content = 1
+explicit_start = false
+line_length = 100
+preserve_quotes = true
+sequence_style = "block_style"
+whitelines = 1
